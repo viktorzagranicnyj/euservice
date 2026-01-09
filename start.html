@@ -1,0 +1,251 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuService – кадрове агентство.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #87CEEB; /* голубой фон */
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Контейнер для всей страницы */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: #000;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .logo-img {
+            width: 50px;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav ul li {
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        /* Секция для формы обратной связи */
+        .form-section {
+            padding: 40px 0;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .form-section h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-section p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .contact-form button {
+            padding: 15px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background-color: #45a049;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #000;
+            padding: 20px 0;
+            color: #fff;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .footer-bottom {
+            background-color: #333;
+            color: #000;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Адаптация для мобильных устройств */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li a {
+                padding: 12px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-section ul li {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">
+                <img src="./img/logo.jpg" alt="Логотип" class="logo-img">
+                EuService – кадрове агентство.
+            </h1>
+
+            <nav>
+                <ul>
+                    <li><a href="./start.html">Розпочати оформлення</a></li>
+<li><a href="./index.html">Вакансії</a></li>
+<li><a href="./garanty.html">Гарантії та контакти</a></li>
+<li><a href="./price.html">Вартість</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="form-section">
+    <div class="container">
+        <h2>Розпочати оформлення</h2>
+        <p>Залиште заявку, і наш менеджер зв’яжеться з вами найближчим часом.</p>
+
+        <!-- Форма зворотного зв’язку -->
+        <form id="contact-form" class="contact-form">
+            <input type="text" name="name" placeholder="Ваше ім'я" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <textarea name="message" placeholder="Коментар (необов’язково)"></textarea>
+            <button type="submit">Відправити заявку</button>
+            <p id="status-message" class="form-status"></p>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-bottom">
+        <p>&copy; 2015 Агентство з працевлаштування. Всі права захищені.</p>
+    </div>
+</footer>
+
+<script>
+    const form = document.getElementById('contact-form');
+    const statusMessage = document.getElementById('status-message');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = form.elements["name"].value.trim();
+        const phone = form.elements["phone"].value.trim();
+        const message = form.elements["message"].value.trim();
+
+        const text = `<b>Заявка з сайту</b>\n👤 Ім'я: ${name}\n📞 Телефон: ${phone}\n💬 Коментар: ${message || "—"}`;
+
+        fetch(`https://api.telegram.org/bot8277381308:AAGw1-_ddel3Ylw8IrE_d5hceAXlzdeY56w/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: '8249049138',
+                text: text,
+                parse_mode: 'HTML',
+            }),
+        })
+        .then((res) => {
+            if (res.ok) {
+                statusMessage.textContent = '✅ Заявку успішно надіслано!';
+                form.reset();
+            } else {
+                statusMessage.textContent = '❌ Помилка відправки. Спробуйте пізніше.';
+            }
+        })
+        .catch(() => {
+            statusMessage.textContent = '⚠️ Не вдалося підключитися до Telegram.';
+        });
+    });
+</script>
+
+</body>
+</html>

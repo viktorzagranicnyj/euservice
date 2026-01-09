@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EuService — кадрове агентство</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #87CEEB;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      width: 80%;
+      margin: 0 auto;
+    }
+
+    header {
+      background-color: #000;
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 24px;
+    }
+
+    .logo-img {
+      width: 50px;
+      margin-right: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 10px;
+      padding-left: 0;
+    }
+
+    nav ul li {
+      list-style: none;
+      margin-right: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      padding: 8px 12px;
+      background-color: #fff;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #ddd;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    h2, h3 {
+      font-weight: 600;
+      color: #000;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: #0073e6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000;
+      color: #fff;
+      margin-top: 40px;
+      font-size: 15px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 40px 0;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-section h4 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-section ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .footer-section ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-section p {
+      margin: 6px 0;
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      background-color: #111;
+      padding: 20px 0;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    /* Mobile Adaptations */
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+      }
+
+      .logo {
+        font-size: 20px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav ul li {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-section {
+        min-width: 100%;
+        text-align: center;
+      }
+
+      .footer-bottom {
+        padding: 10px 0;
+      }
+
+      h2, h3 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h2, h3 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+
+      .logo-img {
+        width: 40px;
+      }
+
+      nav ul li a {
+        font-size: 14px;
+        padding: 6px 10px;
+      }
+
+      footer {
+        padding: 20px 10px;
+      }
+
+      .footer-content {
+        gap: 20px;
+        padding: 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1 class="logo">
+      <img src="./img/logo.jpg" alt="Логотип" class="logo-img" />
+      EuService — кадрове агентство
+    </h1>
+    <nav>
+      <ul>
+<li><a href="./start.html">Почати оформлення!</a></li>
+<li><a href="./index.html">Вакансії</a></li>
+<li><a href="./garanty.html">Гарантії та контакти</a></li>
+<li><a href="./price.html">Вартість</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>Переваги працевлаштування через ліцензоване агентство</h2>
+    <p>
+      Наявність ліцензії на працевлаштування є офіційним підтвердженням нашої компетентності та законності діяльності. Ліцензію можна перевірити на офіційному сайті Міністерства, що гарантує прозорість і надійність співпраці. Видача ліцензії здійснюється виключно за наявності чинних комерційних договорів із роботодавцями, що підтверджує нашу спроможність надавати реальні робочі місця.
+    </p>
+    <p>
+      Звертаємо увагу на важливі моменти:<br />
+      – Перевірка ліцензії має здійснюватися лише через офіційний державний ресурс, а не за наданими документами.<br />
+      – Отримувачем оплати має бути саме ліцензіат — агентство, зареєстроване в державному реєстрі.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Реальні відгуки агентства</h2>
+    <h3>
+      Усім зрозуміло, що не варто довіряти відгукам агентства, розміщеним на власному сайті, оскільки вони можуть редагуватися або видалятися. Тому після працевлаштування (або під час) ми просимо залишати відгуки на незалежній платформі Layboard. Ознайомитися з ними можна за посиланням:
+      <a href="https://layboard.com/rabotodateli/euservice/otzyvi" target="_blank" rel="noopener">Layboard</a>
+    </h3>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-content">
+    <div class="footer-section">
+      <h4>Агентство</h4>
+      <ul>
+        <li><a href="./start.html">Почати оформлення!</a></li>
+        <li><a href="./index.html">Вакансії</a></li>
+        <li><a href="./garanty.html">Гарантії та контакти</a></li>
+        <li><a href="./price.html">Вартість</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Контакти</h4>
+      <p>+380 95 656 4950</p>
+      <p>Email: euserviceinfo@gmail.com</p>
+      <p>Адреса: м. Умань, вул. В. Фонтанна, 31б, офіс 3</p>
+    </div>
+    <div class="footer-section">
+      <h4>Менеджер Вадим</h4>
+      <ul>
+        <li><a href="viber://chat?number=+380956564950">Viber</a></li>
+        <li><a href="https://t.me/Menedzer_Vadim" target="_blank">Telegram</a></li>
+        <li><a href="https://wa.me/380956564950" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2018 EuService — кадрове агентство. Всі права захищені..
+  </div>
+</footer>
+
+</body>
+</html>

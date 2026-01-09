@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Агенство по трудрустройству</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <div class="container">
+                <h1 class="logo">Агенство по трудрустройству</h1>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Гарантии и контакты</a></li>
+                        <li><a href="#">Стоимость</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="search-section">
+            <div class="container">
+                <h2>Найдите работу своей мечты</h2>
+
+                <form class="search-form" id="search-form">
+                    <input type="text" placeholder="Город" id="sity-input">
+                    <button type="submit">Найти</button>
+                    <button type="submit" id="reset-button">Показать все</button>
+                </form>
+
+            </div>
+        </section>
+
+        <section class="job-listings">
+    <div class="container">
+      <h2>Вакансии агентства</h2>
+
+      <div class="job-card" data-sity="Гамбург , Мюнхен">
+        <h3>Заголовок вакансии 1</h3>
+        <p>Описание вакансии 1. Краткое описание предлагаемой работы.</p>
+      </div>
+
+      <div class="job-card" data-sity="Гамбург , Мюнхен">
+        <h3>Заголовок вакансии 2</h3>
+        <p>Описание вакансии 2. Основные требования и условия.</p>
+      </div>
+
+      <div class="job-card" data-sity="Гамбург , Мюнхен">
+        <h3>Заголовок вакансии 3</h3>
+        <p>Описание вакансии 3. Уровень заработной платы и график работы.</p>
+      </div>
+
+      <div class="job-card" data-sity="сша , Мюнхен">
+        <h3>Заголовок вакансии 4</h3>
+        <p>Описание вакансии 4. Уровень заработной платы и график работы.</p>
+      </div>
+
+      <div class="job-card" data-sity="Гамбург , Мюнхен">
+        <h3>Заголовок вакансии 5</h3>
+        <p>Описание вакансии 5. Уровень заработной платы и график работы.</p>
+      </div>
+
+      
+    </div>
+  </section>
+
+
+
+
+  <script>
+  const form = document.getElementById('search-form');
+  const input = document.getElementById('city-input');
+  const resetButton = document.getElementById('reset-button');
+  const jobCards = document.querySelectorAll('.job-card');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const cityQuery = input.value.trim().toLowerCase();
+
+    jobCards.forEach(card => {
+      const cityData = card.dataset.city.toLowerCase(); // строка типа "Москва, Санкт-Петербург"
+      if (cityData.includes(cityQuery)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+
+  resetButton.addEventListener('click', function() {
+    input.value = ''; // Очистка поля
+    jobCards.forEach(card => {
+      card.style.display = 'block'; // Показать все
+    });
+  });
+</script>
+
+    </body>
+</html>
